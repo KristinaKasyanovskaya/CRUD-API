@@ -37,9 +37,11 @@ NODE_ENV=development
 - `npm run dev` - Alias for start:dev
 
 ### Production Mode
-- `npm run start:prod` - Build and start production server
-- `npm run start:multi` - Build and start multi-instance cluster mode with load balancer
-- `npm run build` - Build the project to dist/ folder
+- `npm run start:prod` - Run tests, build and start production server
+- `npm run start:multi` - Run tests, build and start multi-instance cluster mode with load balancer
+- `npm run build` - Run tests and build the project (recommended)
+- `npm run build:only` - Build without running tests
+- `npm run build:full` - Explicitly run tests then build
 - `npm start` - Start production server (requires prior build)
 
 ### Code Quality
@@ -152,7 +154,7 @@ Changes to TypeScript files will automatically restart the server.
 
 ## Building for Production
 
-Build and run in production mode:
+Build and run in production mode (tests run automatically):
 
 ```bash
 npm run start:prod
@@ -161,9 +163,16 @@ npm run start:prod
 Or build and run separately:
 
 ```bash
+# Build with tests (recommended)
 npm run build
 npm start
+
+# Build without tests (skip validation)
+npm run build:only
+npm start
 ```
+
+**Note:** The `build` command automatically runs all tests before building. If tests fail, the build will not proceed. This ensures code quality before deployment.
 
 ## Horizontal Scaling (Cluster Mode)
 
