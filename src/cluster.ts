@@ -1,4 +1,4 @@
-import cluster from 'cluster';
+import cluster, { Worker } from 'cluster';
 import * as os from 'os';
 import * as http from 'http';
 import 'dotenv/config';
@@ -14,7 +14,7 @@ if (cluster.isPrimary) {
   console.log(`Available parallelism: ${os.availableParallelism()}`);
   console.log(`Starting ${numWorkers} workers`);
 
-  const workers: any[] = [];
+  const workers: Worker[] = [];
   let currentWorkerIndex = 0;
 
   for (let i = 0; i < numWorkers; i++) {
@@ -25,7 +25,7 @@ if (cluster.isPrimary) {
 
   cluster.on('message', (worker, message) => {
     if (message.type === 'DB_OPERATION') {
-      let result: any;
+      let result: unknown;
 
       switch (message.operation) {
         case 'getAll':
@@ -68,7 +68,7 @@ if (cluster.isPrimary) {
     }
   });
 
-  function broadcastToWorkers(message: any) {
+  function broadcastToWorkers(message: Record<string, unknown>) {
     for (const id in cluster.workers) {
       cluster.workers[id]?.send(message);
     }
